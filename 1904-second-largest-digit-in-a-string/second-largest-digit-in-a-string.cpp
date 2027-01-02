@@ -1,24 +1,25 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        unordered_set<char> st;
+        int first = -1, second = -1;
+
         for(char ch : s)
         {
-            if(isdigit(ch)) //check karta hai ki character '0' se '9' hai ya nahi.
+            if(ch >= '0' && ch <= '9')
             {
-                st.insert(ch);
+                int digit = ch - '0'; // character ko integer digit me convert
+
+                if(digit>first)
+                {
+                    second = first;
+                    first = digit;
+                }
+                else if(digit<first && digit>second)
+                {
+                    second = digit;
+                }
             }
         }
-
-        if(st.size()<2)
-        {
-            return -1;
-        }
-
-        vector<char> v(st.begin(),st.end()); // st ke element ko vector me dale.
-        sort(v.begin(),v.end());
-
-        return v[v.size()-2]-'0'; // '0' use to char ko int me convert karta hai ascii value se kiyonki v ek charchater hai. return type integer.
-
+        return second;
     }
 };
